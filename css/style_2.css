@@ -1,0 +1,422 @@
+/* === ESTILOS GERAIS (VOCÊ PODE JÁ TER ALGO PARECIDO) === */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.content {
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    background-color: #ff8800;
+    color: white;
+    padding: 10px 0;
+}
+
+.nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.nav li {
+    margin: 0 15px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.nav a:hover {
+    background-color: #e74c3c;
+}
+
+.nav a.active {
+    background-color: #c0392b;
+    color: white;
+}
+
+.page-title {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+}
+
+/* === ESTILOS ATUALIZADOS PARA O CARDÁPIO === */
+
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.pizza-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.pizza-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* NOVO: Estilo para o container da imagem */
+.pizza-image {
+    height: 200px; /* Altura da área da imagem */
+    width: 100%;
+    background-size: cover; /* Cobre todo o espaço sem distorcer */
+    background-position: center; /* Centraliza a imagem */
+}
+
+.pizza-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pizza-info h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #c0392b;
+    font-size: 1.4em;
+}
+
+.pizza-info p {
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* ---------------------------------------------
+--- A MÁGICA ACONTECE AQUI: IMAGENS DAS PIZZAS ---
+---------------------------------------------
+*/
+
+#img-calabresa {
+    background-image: url('https://cantinagiovannifreddo.com.br/wp-content/uploads/2023/09/PIZZA-DE-CALABRESA.webp');
+}
+
+#img-frango-catupiry {
+    background-image: url('https://www.minhareceita.com.br/app/uploads/2021/11/pizza-de-frango-com-catupiry.jpg');
+}
+
+#img-portuguesa {
+    background-image: url('https://www.ogastronomo.com.br/upload/389528334-curiosidades-sobre-a-pizza-portuguesa.jpg');
+}
+
+.cardCardapio{
+    background: #FFF;
+    border-radius: 20px;
+    box-shadow: 0px 2px 23px #26395338;
+    padding: 20px;
+    margin: 150px;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    
+}
+
+.cardPedido{
+    background: #FFF;
+    border-radius: 20px;
+    box-shadow: 0px 2px 23px #26395338;
+    padding: 20px;
+    margin: 150px;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+}
+
+.mediaCardCardapio{
+    background-image: url("https://www.minhareceita.com.br/app/uploads/2022/12/Dpizza-de-pepperoni-caseira-portal-minha-receita.jpg");
+    height: 200px;
+    width: 100%;
+    background-size: cover;
+}
+
+.mediaCardPedido{
+    background-image: url("https://www.cobsbread.com/wp-content/uploads/2022/09/Pepperoni-pizza-850x630-1-585x400-1.jpg");
+    height: 200px;
+    width: 100%;
+    background-size: cover;
+}
+
+.buttonCardapio, .buttonPedido {
+    background-color: rgb(255, 72, 0);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    display: inline-block;
+    text-align: center;
+    margin: 10px 0;
+    font-size: 1.2em;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.bottomText {
+    font-size: 1.1em;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 1.5em;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+
+/* --- GERAL E RESET BÁSICO --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    /* ANOTAÇÃO DO PROFESSOR: Nova paleta de cores baseada na imagem */
+    --cor-laranja-principal: #F97300; /* Laranja vibrante do header */
+    --cor-laranja-hover: #E86A00;   /* Tom mais escuro para botões */
+    --cor-fundo-pagina: #f4f4f4;    /* Um cinza muito claro para o fundo geral */
+    --cor-fundo-container: #ffffff; /* Branco para os containers principais */
+    --cor-texto-escuro: #333333;   /* Cinza escuro para textos */
+    --cor-texto-claro: #ffffff;    /* Branco para textos sobre fundos coloridos */
+    --cor-borda-suave: #dddddd;     /* Cinza claro para bordas */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-texto-escuro);
+    line-height: 1.6;
+}
+
+/* --- HEADER E NAVEGAÇÃO --- */
+.header {
+    background-color: var(--cor-laranja-principal);
+    text-align: center;
+    padding: 25px 0;
+    color: var(--cor-texto-claro);
+}
+
+.header-title {
+    color: var(--cor-texto-claro);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.header-title img {
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.nav a {
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav a:hover, .nav a:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* --- CONTAINER PRINCIPAL --- */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background-color: var(--cor-fundo-container);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--cor-borda-suave);
+}
+
+h1, h2 {
+    text-align: center;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 1.5em;
+    margin-top: 40px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: var(--cor-borda-suave);
+    margin: 30px 0;
+}
+
+
+/* --- AVISOS E SAUDAÇÕES --- */
+.saudacao, .aviso-login-obrigatorio {
+    text-align: center;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda-suave);
+    background-color: #fafafa;
+}
+
+.aviso-login-obrigatorio a {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 15px;
+    background-color: var(--cor-laranja-principal);
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+.aviso-login-obrigatorio a:hover {
+    background-color: var(--cor-laranja-hover);
+}
+.aviso-login-obrigatorio a.cadastro {
+    background-color: #28a745; /* Mantendo o verde para cadastro */
+}
+
+
+/* --- FORMULÁRIO DE PEDIDO --- */
+form {
+    margin-top: 30px;
+}
+
+.pizza-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; 
+    padding: 15px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.pizza-item:last-of-type {
+    border-bottom: none;
+}
+
+.pizza-item label {
+    margin-left: 10px;
+    flex-grow: 1; 
+}
+
+.pizza-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--cor-laranja-principal);
+}
+
+.pizza-item input[type="number"] {
+    width: 65px;
+    padding: 8px;
+    margin-left: 15px;
+    border-radius: 5px;
+    border: 1px solid var(--cor-borda-suave);
+    text-align: center;
+    font-size: 1em;
+}
+
+.forma-pagamento {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+select {
+    width: 60%;
+    padding: 12px;
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--cor-texto-claro);
+    background-color: var(--cor-laranja-principal);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--cor-laranja-hover);
+}
+
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin: 20px;
+    }
+    .nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .pizza-item {
+        gap: 10px;
+    }
+    select {
+        width: 100%;
+    }
+}

@@ -1,0 +1,10 @@
+# Arquivos de conexão com banco de dados e senhas
+conexao.php
+
+# Pastas de dependências (se você usar no futuro)
+vendor/
+node_modules/
+
+# Arquivos de log e outros arquivos temporários
+*.log
+.env
